@@ -46,7 +46,9 @@ All routes mounted at `/api/gitops/*` on the agent. Auth: `x-agent-api-key` head
 
 ```bash
 vibe gitops providers ls
-vibe gitops auth set github <PAT>
+printf '%s\n' "$GITHUB_TOKEN" | vibe gitops auth set github --token-stdin
+# or: vibe gitops auth set github --token-env GITHUB_TOKEN
+# or: vibe gitops auth set github   (hidden interactive prompt)
 vibe gitops repos ls github --org algoshred
 vibe gitops analytics github algoshred/vibe-plugin-tunnel
 ```
